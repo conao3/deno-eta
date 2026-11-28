@@ -1,4 +1,13 @@
-# deno-eta
+<p align="center"><img src="docs/assets/banner.png" alt="deno-eta: Render YAML data through Eta templates in Deno" width="880"></p>
+
+<p align="center"><strong>Render YAML data through Eta templates in Deno</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/deno-eta/stargazers"><img src="https://img.shields.io/github/stars/conao3/deno-eta?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#usage">Usage</a> | <a href="#example">Example</a> | <a href="#dependencies">Dependencies</a> | <a href="#license">License</a></p>
+
+<h1 align="center">deno-eta</h1>
+
 
 A Deno module demonstrating integration of the Eta template engine with YAML data parsing.
 
