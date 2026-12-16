@@ -4,59 +4,77 @@
 
 <p align="center"><a href="https://github.com/conao3/deno-eta/stargazers"><img src="https://img.shields.io/github/stars/conao3/deno-eta?style=flat" alt="GitHub stars"></a></p>
 
-<p align="center"><a href="#usage">Usage</a> | <a href="#example">Example</a> | <a href="#dependencies">Dependencies</a> | <a href="#license">License</a></p>
+<p align="center"><a href="#usage">Usage</a> | <a href="#library">Library</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 
 <h1>deno-eta</h1>
 
-
-A Deno module demonstrating integration of the Eta template engine with YAML data parsing.
-
-## Overview
-
-This project showcases how to combine YAML configuration parsing with Eta's lightweight templating capabilities in Deno. It provides a simple example of loading structured data and rendering dynamic templates.
-
-## Features
-
-- YAML parsing using Deno's standard library
-- Template rendering with Eta v2.2.0
-- Clean, minimal implementation
-
-## Requirements
-
-- [Deno](https://deno.land/) 1.x or later
+Render an [Eta](https://eta.js.org/) template using a YAML file or string. The
+parsed YAML mapping or sequence is available as `it`.
 
 ## Usage
 
-Run the example directly:
+Run the built-in example with no arguments:
 
-```bash
-deno run --allow-read eta.ts
+```sh
+deno run eta.ts
 ```
 
-## Example
+Or render a template with your own data. Given `greeting.eta`:
 
-The module demonstrates parsing YAML data and rendering it through an Eta template:
+```eta
+Hello, <%= it.name %>!
+```
 
-```typescript
-import { parse } from "https://deno.land/std@0.189.0/yaml/parse.ts";
-import { render } from "https://deno.land/x/eta@v2.2.0/mod.ts";
+and `data.yaml`:
 
-const data = parse(`
+```yaml
 name: John
-age: 30
-`);
-
-const tmpl = "The answer to everything is <%= it.name %>";
-console.log(render(tmpl, data));
 ```
 
-## Dependencies
+run:
 
-| Package | Version | Source |
-|---------|---------|--------|
-| deno_std/yaml | 0.189.0 | [deno.land/std](https://deno.land/std@0.189.0/yaml) |
-| eta | 2.2.0 | [deno.land/x/eta](https://deno.land/x/eta@v2.2.0) |
+```sh
+deno run --allow-read=greeting.eta,data.yaml eta.ts greeting.eta data.yaml
+```
+
+This writes `Hello, John!` to standard output. The file mode writes only the
+rendered text, without adding a newline. Use `--` before the paths if either
+path starts with a dash. Run `deno run eta.ts --help` for help.
+
+Invalid arguments exit with status 2. File-reading, YAML, and rendering errors
+go to standard error and exit with status 1. Empty YAML and scalar roots are
+rejected; use a mapping or sequence.
+
+Only render trusted templates. Eta templates can execute JavaScript with the
+permissions of the Deno process.
+
+## Library
+
+```ts
+import { renderYaml } from "./eta.ts";
+
+const output = await renderYaml("Hello, <%= it.name %>!", "name: John");
+console.log(output);
+```
+
+Importing the module does not run the CLI or print the example.
+
+## Development
+
+The project uses Deno, standard-library YAML 0.189.0, and Eta 2.2.0. Deno may
+need to fetch those pinned dependencies on first use. With a populated cache,
+these checks can run without a network connection using Deno 2.9.8:
+
+```sh
+deno fmt --check
+deno lint
+deno check --cached-only --no-lock eta.ts eta_test.ts
+deno test --cached-only --no-lock --allow-run=deno eta_test.ts
+```
+
+The tests cover the renderer and run the CLI in a subprocess with cached
+dependencies. They need no external services.
 
 ## License
 
-MIT
+Apache-2.0. See [LICENSE](LICENSE).
