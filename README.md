@@ -63,10 +63,10 @@ Importing the module does not run the CLI or print the example.
 
 The project uses Deno, standard-library YAML 0.189.0, and Eta 2.2.0. Deno may
 need to fetch those pinned dependencies on first use. With a populated cache,
-these checks can run without a network connection using Deno 2.9.8:
+these checks can run without a network connection using Deno 2.9.9:
 
 ```sh
-deno fmt --check
+deno fmt --check --ignore=testdata/invalid.yaml
 deno lint
 deno check --cached-only --no-lock eta.ts eta_test.ts
 deno test --cached-only --no-lock --allow-run=deno eta_test.ts
