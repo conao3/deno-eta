@@ -1,0 +1,19 @@
+{
+  "stage": 2,
+  "audit_commit": "ed7b18fc79408f17776c761d6960653b66bc7c7d",
+  "findings": [],
+  "leads": [
+    {
+      "source": "10wh.md",
+      "status": "disproved",
+      "reason": "After configure({autoEscape: false}), renderYaml returned <x> while the reused function still returned &lt;x&gt;."
+    },
+    {
+      "source": "ci-wins.md",
+      "status": "disproved",
+      "reason": "Removing deno check gave a reported median ratio of 4.5359 / 4.198 = 1.081, below 1.5 with overlapping ranges."
+    }
+  ],
+  "counts": { "survived": 0, "disproved": 2, "vetoed": 0 },
+  "workflow_actions_lock_needed": false
+}
