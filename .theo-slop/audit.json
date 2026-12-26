@@ -1,0 +1,24 @@
+{
+  "base": "322168830e7f77e6d61489d3441f509dea9ebcd5",
+  "stage": 1,
+  "files": [
+    "eta.ts",
+    "eta_test.ts",
+    "testdata/import.ts",
+    "testdata/data.yaml",
+    "testdata/greeting.eta",
+    "testdata/invalid.yaml"
+  ],
+  "tests": 10,
+  "subprocesses_per_run": 11,
+  "categories": [
+    "unfailable tests",
+    "redundant wrappers",
+    "repetitive comments",
+    "dead paths",
+    "duplicated logic",
+    "fixed sleeps",
+    "bugs"
+  ],
+  "findings": []
+}

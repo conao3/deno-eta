@@ -1,0 +1,13 @@
+322168830e7f77e6d61489d3441f509dea9ebcd5
+eta.ts (silent on import)
+export async function renderYaml(template: string, yaml: string): Promise<string>
+Trusted Eta template, YAML mapping or sequence as it, default escaping.
+Rejects malformed YAML, noncollection roots, rendering errors and nonstring output.
+
+deno run eta.ts                     demo, prints hello then The answer to everything is John
+deno run eta.ts -h | --help         usage on stdout
+deno run --allow-read eta.ts [--] <template.eta> <data.yaml>
+File mode writes exact rendered bytes without adding a newline.
+Use -- before dash-prefixed paths.
+Exit 0 on success, 2 with usage on stderr for invalid arguments,
+1 with deno-eta: diagnostic on stderr for input or rendering failures.

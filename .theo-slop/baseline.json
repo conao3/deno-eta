@@ -1,0 +1,24 @@
+{
+  "base": "322168830e7f77e6d61489d3441f509dea9ebcd5",
+  "runtime": "Deno 2.9.9 Linux x86_64, Codex Cloud",
+  "command": "deno test --cached-only --no-lock --allow-run=deno eta_test.ts",
+  "cache": "warm",
+  "wall_ms": [
+    1096.482933,
+    862.841513,
+    650.802036,
+    671.28092,
+    702.223803,
+    947.818167,
+    909.579943,
+    767.060835,
+    816.771694,
+    566.364986
+  ],
+  "median_ms": 791.9162645,
+  "runs": 10,
+  "passed_per_run": 10,
+  "failed": 0,
+  "ignored": 0,
+  "observed_flakes": 0
+}
